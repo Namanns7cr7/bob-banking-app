@@ -152,6 +152,25 @@ def withdraw():
     customer_id = session["customer_id"]
     raw_amount  = request.form.get("amount", "").strip()
 
+    # --- Route-level validation checks ---
+    if not raw_amount:
+        flash("Amount is required", "danger")
+        return redirect(url_for("dashboard"))
+
+    try:
+        amount_value = float(raw_amount)
+    except ValueError:
+        amount_value = None
+
+    if amount_value is None or amount_value <= 0:
+        flash("Amount must be greater than zero", "danger")
+        return redirect(url_for("dashboard"))
+
+    current_balance = account.get_balance(customer_id)
+    if amount_value > current_balance:
+        flash("Insufficient funds", "danger")
+        return redirect(url_for("dashboard"))
+
     result = transactions.withdraw(customer_id, raw_amount)
     flash(result["message"], "success" if result["success"] else "danger")
     return redirect(url_for("dashboard"))
