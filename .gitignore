@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+BACKEND/venv/
+
+# SQLite database (auto-created on first run)
+*.db
+
+# Pytest cache
+.pytest_cache/
+
+# Bob IDE files
+.bob/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/

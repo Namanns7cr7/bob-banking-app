@@ -1,0 +1,192 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- ── Account Summary ─────────────────────────────────────────────────── -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-3 account-summary-card">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-auto">
+                            <div class="avatar-circle bg-primary text-white">
+                                <i class="bi bi-person-fill fs-4"></i>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <h5 class="mb-0 fw-bold text-dark">{{ customer_name }}</h5>
+                            <p class="text-muted small mb-0">Account No: <code>{{ account_no }}</code></p>
+                        </div>
+                        <div class="col-12 col-md-auto text-md-end mt-3 mt-md-0">
+                            <p class="text-muted small mb-1 text-uppercase fw-semibold letter-spacing-1">
+                                Available Balance
+                            </p>
+                            <h2 class="display-6 fw-bold text-primary mb-0">
+                                £{{ "%.2f"|format(balance) }}
+                            </h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Deposit & Withdraw Forms ────────────────────────────────────────── -->
+    <div class="row mb-4 g-3">
+
+        <!-- Deposit -->
+        <div class="col-12 col-md-6">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+                <div class="card-header bg-success text-white border-0 rounded-top-3 py-3">
+                    <h5 class="mb-0 fw-semibold">
+                        <i class="bi bi-arrow-down-circle me-2"></i>Deposit Funds
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('deposit') }}" novalidate>
+                        <div class="mb-3">
+                            <label for="deposit_amount" class="form-label fw-medium">
+                                Amount to Deposit (£)
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">£</span>
+                                <input
+                                    type="number"
+                                    id="deposit_amount"
+                                    name="amount"
+                                    class="form-control form-control-lg"
+                                    placeholder="0.00"
+                                    step="0.01"
+                                    min="0.01"
+                                    max="1000000"
+                                    required
+                                >
+                            </div>
+                            <div class="form-text">Minimum deposit: £0.01</div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-plus-circle me-2"></i>Deposit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Withdraw -->
+        <div class="col-12 col-md-6">
+            <div class="card border-0 shadow-sm rounded-3 h-100">
+                <div class="card-header bg-danger text-white border-0 rounded-top-3 py-3">
+                    <h5 class="mb-0 fw-semibold">
+                        <i class="bi bi-arrow-up-circle me-2"></i>Withdraw Funds
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('withdraw') }}" novalidate>
+                        <div class="mb-3">
+                            <label for="withdraw_amount" class="form-label fw-medium">
+                                Amount to Withdraw (£)
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text">£</span>
+                                <input
+                                    type="number"
+                                    id="withdraw_amount"
+                                    name="amount"
+                                    class="form-control form-control-lg"
+                                    placeholder="0.00"
+                                    step="0.01"
+                                    min="0.01"
+                                    max="1000000"
+                                    required
+                                >
+                            </div>
+                            <div class="form-text">
+                                Available balance: <strong class="text-primary">£{{ "%.2f"|format(balance) }}</strong>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-danger btn-lg">
+                                <i class="bi bi-dash-circle me-2"></i>Withdraw
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ── Transaction History ─────────────────────────────────────────────── -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm rounded-3">
+                <div class="card-header bg-white border-bottom py-3 rounded-top-3">
+                    <h5 class="mb-0 fw-semibold text-dark">
+                        <i class="bi bi-clock-history me-2 text-secondary"></i>Recent Transactions
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4 py-3 text-muted fw-semibold small text-uppercase">Date &amp; Time</th>
+                                    <th class="py-3 text-muted fw-semibold small text-uppercase">Type</th>
+                                    <th class="pe-4 py-3 text-muted fw-semibold small text-uppercase text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if transactions %}
+                                    {% for txn in transactions %}
+                                    <tr>
+                                        <td class="ps-4 py-3 text-muted small">
+                                            <i class="bi bi-calendar3 me-1"></i>
+                                            {{ txn.created_at }}
+                                        </td>
+                                        <td class="py-3">
+                                            {% if txn.type == 'deposit' %}
+                                                <span class="badge bg-success-subtle text-success px-3 py-2">
+                                                    <i class="bi bi-arrow-down-short me-1"></i>Deposit
+                                                </span>
+                                            {% else %}
+                                                <span class="badge bg-danger-subtle text-danger px-3 py-2">
+                                                    <i class="bi bi-arrow-up-short me-1"></i>Withdrawal
+                                                </span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="pe-4 py-3 text-end fw-semibold">
+                                            {% if txn.type == 'deposit' %}
+                                                <span class="text-success">+ £{{ "%.2f"|format(txn.amount) }}</span>
+                                            {% else %}
+                                                <span class="text-danger">- £{{ "%.2f"|format(txn.amount) }}</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                {% else %}
+                                    <tr>
+                                        <td colspan="3" class="text-center text-muted py-5">
+                                            <i class="bi bi-inbox fs-3 d-block mb-2"></i>
+                                            No transactions yet.
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                {% if transactions %}
+                <div class="card-footer bg-white border-top text-muted small py-2 px-4 rounded-bottom-3">
+                    Showing the last {{ transactions|length }} transaction(s).
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

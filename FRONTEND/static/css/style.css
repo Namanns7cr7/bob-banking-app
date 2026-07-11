@@ -1,0 +1,68 @@
+/* ============================================================
+   style.css — SecureBank custom overrides
+   All base styles come from Bootstrap 5; this file only adds
+   what Bootstrap does not already provide.
+   ============================================================ */
+
+/* ── Typography ──────────────────────────────────────────── */
+body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    color: #1f2328;
+}
+
+/* ── Avatar circle in account summary card ───────────────── */
+.avatar-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ── Account summary card gradient accent ────────────────── */
+.account-summary-card {
+    border-left: 4px solid #0d6efd !important;
+}
+
+/* ── Letter spacing utility ──────────────────────────────── */
+.letter-spacing-1 {
+    letter-spacing: 0.06em;
+}
+
+/* ── Navbar brand subtle weight ─────────────────────────── */
+.navbar-brand {
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+}
+
+/* ── Card header consistent radius ───────────────────────── */
+.rounded-top-3 {
+    border-top-left-radius: 0.5rem !important;
+    border-top-right-radius: 0.5rem !important;
+}
+.rounded-bottom-3 {
+    border-bottom-left-radius: 0.5rem !important;
+    border-bottom-right-radius: 0.5rem !important;
+}
+
+/* ── Badge soft variants (Bootstrap 5.3+ uses -subtle) ───── */
+.bg-success-subtle { background-color: #d1e7dd !important; }
+.bg-danger-subtle  { background-color: #f8d7da !important; }
+
+/* ── Transaction table hover row ─────────────────────────── */
+.table-hover tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* ── Input group icon border flush ───────────────────────── */
+.input-group-text {
+    background-color: #f8f9fa;
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+footer {
+    font-size: 0.8rem;
+}
